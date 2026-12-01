@@ -180,7 +180,9 @@ body{background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-s
 @media(prefers-reduced-motion:reduce){#stage[data-scene="0"] #prompt{animation:none}}
 
 #stage :is(.readout,.edge-note){display:none!important}
-#stage,#stage *{cursor:none!important}
+#stage,#stage *{
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='3.5' fill='white' stroke='%23101641' stroke-opacity='.48' stroke-width='1'/%3E%3C/svg%3E") 14 14,auto!important;
+}
 #stage[data-scene="3"] .guide{gap:clamp(12px,2.2vh,36px)}
 #stage[data-scene="3"] .signature-hint{margin-top:clamp(10px,1.45vh,22px)}
 #stage[data-scene="3"] #controls a{margin-bottom:clamp(10px,1.55vh,24px)}

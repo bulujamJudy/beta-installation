@@ -116,7 +116,7 @@ function drawBackground(now){
   ctx.restore();
 }
 function frame(now=performance.now()){
-  if(document.hidden)return;
+  if(document.hidden || field.hidden)return;
   const fps=prefersReduced?Math.min(20,characterOptions.fps):characterOptions.fps;
   if(now-lastFrame<1000/fps-3)return;
   const elapsed = Math.min(80,now-lastFrame);
