@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BETA · Screen Mode</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    html,body{background:#000}
+    body{display:grid;place-items:center}
+    [hidden]{display:none!important}
+    #stage.launcher{display:grid;place-items:center;min-height:0}
+    #chooser{width:min(94vw,830px);padding:24px;text-align:center}
+    #chooser #prompt{max-width:none;margin:0 0 clamp(20px,4vh,43px)}
+    .choices{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.5vw,18px)}
+    .choices button{
+      min-width:clamp(126px,20vw,255px);min-height:clamp(58px,8vh,92px);padding:10px 22px;
+      border:1px solid #ffffffa6;border-radius:999px;color:#fff;
+      background:linear-gradient(135deg,#2448d1df,#102ba8d9 65%,#080f5ce8);
+      box-shadow:inset 0 1px 0 #ffffff82,inset 0 -1px 8px #07175945,0 8px 24px #102ba82e;
+      font:500 clamp(16px,2.45vmin,30px)/1.1 Arial,sans-serif;
+      transition:transform .22s ease,box-shadow .22s ease;
+    }
+    .choices button:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 10px 28px #102ba84a}
+    .choices button:focus-visible{outline:2px solid var(--electric);outline-offset:4px}
+    .choices button span{display:block;margin-top:5px;font-size:.59em;color:#ebefff}
+    #popup-note{margin:18px auto 0;padding:10px 15px;border-radius:6px;background:#101641e8;color:white;line-height:1.4;width:fit-content}
+    #popup-note a{color:inherit}
+    #combined{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000}
+    .screen{position:relative;overflow:hidden;flex:0 0 auto;width:min(50vw,177.7778dvh);aspect-ratio:16/9}
+    .screen iframe{position:absolute;inset:0;border:0;width:1280px;height:720px;transform:scale(var(--screen-scale,0));transform-origin:top left}
+  </style>
+</head>
+<body data-front="./front.html">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <main id="stage" class="launcher" data-state="idle" data-scene="0">
+    <section id="chooser">
+    <h1 id="prompt">Choose a screen mode</h1>
+    <div class="choices">
+      <button id="split" type="button">2 Split Windows<span>Front screen and separate projector</span></button>
+      <button id="together" type="button">2-in-1<span>Both screens side by side</span></button>
+    </div>
+    <p id="popup-note" role="status" hidden>The projector window was blocked. <a href="./backend.html" target="_blank" rel="noopener">Open the projector</a>, then <a href="./front" id="front-fallback">open Scene 0</a>.</p>
+    </section>
+  </main>
+  <main id="combined" aria-label="BETA front screen and projection" hidden></main>
+  <script>
+    const frontRoute=document.body.dataset.front;
+    document.querySelector('#front-fallback').href=frontRoute;
+    const chooser=document.querySelector('#stage');
+    const combined=document.querySelector('#combined');
+    const observer=new ResizeObserver(entries=>{
+      for(const {target,contentRect} of entries) {
+        target.style.setProperty('--screen-scale',contentRect.width/1280);
+      }
+    });
+    function showCombined() {
+      chooser.hidden=true;
+      document.querySelector('#field').hidden=true;
+      combined.hidden=false;
+      for(const [path,title] of [[frontRoute,'BETA front screen'],['./backend.html','BETA projection']]) {
+        const slot=document.createElement('div');
+        slot.className='screen';
+        const frame=document.createElement('iframe');
+        frame.title=title;
+        frame.allow='autoplay';
+        frame.src=path;
+        slot.append(frame);
+        combined.append(slot);
+        observer.observe(slot);
+      }
+    }
+    document.querySelector('#split').onclick=()=>{
+      const projection=window.open('./backend.html','beta-projection','popup,width=1280,height=720');
+      if(projection) location.assign(frontRoute);
+      else document.querySelector('#popup-note').hidden=false;
+    };
+    document.querySelector('#together').onclick=()=>{
+      history.replaceState(null,'','?mode=2-in-1');
+      showCombined();
+    };
+    if(new URLSearchParams(location.search).get('mode')==='2-in-1') showCombined();
+  </script>
+  <script src="./vendor/p5.min.js"></script>
+  <script src="./portrait.js"></script>
+  <script src="./character.js"></script>
+  <script src="./sketch.js"></script>
+  <script>if (!chooser.hidden) setVisual('face');</script>
+</body>
+</html>

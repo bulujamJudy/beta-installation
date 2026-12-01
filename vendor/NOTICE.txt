@@ -1,0 +1,4 @@
+p5.js v1.11.3, released January 22, 2025.
+Licensed under the GNU Lesser General Public License, version 2.1; see p5-license.txt.
+
+The installation loads the local minified p5.js bundle. The corresponding readable distribution source is included as p5.js.
