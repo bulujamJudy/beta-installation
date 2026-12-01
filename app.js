@@ -54,7 +54,7 @@ function play(key, loop = false, fallback = 0, done = () => {}, channelName) {
   if (!media[key]) return later(done, fallback);
   const group = channelName ?? media[key].split('/')[0];
   stopTrack(group);
-  const track = new Audio('/assets/audio/' + media[key]);
+  const track = new Audio('./assets/audio/' + media[key]);
   const version = generation;
   tracks.set(group, track);
   trackGain.set(track,key==='swarm' ? .35 : 1);
@@ -695,7 +695,7 @@ if (new URLSearchParams(location.search).has('dev')) {
     } finally {cameraStarting = false;}
   },panel);
   for (const path of Object.values(media)) {
-    fetch('/assets/audio/'+path,{method:'HEAD'}).then(response => {
+    fetch('./assets/audio/'+path,{method:'HEAD'}).then(response => {
       if (!response.ok) missing.add(path);
     }).catch(() => missing.add(path));
   }

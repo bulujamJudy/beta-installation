@@ -12,7 +12,7 @@ function unlockRecordingAudio() {
     recordingContext ??= new AudioEngine();
     if(!crusherLoading && recordingContext.audioWorklet) {
       crusherLoading=true;
-      recordingContext.audioWorklet.addModule('/voice-crusher.js')
+      recordingContext.audioWorklet.addModule('./voice-crusher.js')
         .then(()=>{crusherReady=true;}).catch(()=>{});
     }
     if(recordingContext.state==='suspended') recordingContext.resume().catch(()=>{});

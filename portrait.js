@@ -91,7 +91,7 @@ function samplePortrait() {
 
 }
 portraitSource.addEventListener('load',()=>{portraitReady=true;samplePortrait();});
-portraitSource.src='/assets/39b348ac4f2cc822424bac2a9f9a3278.jpg';
+portraitSource.src='./assets/39b348ac4f2cc822424bac2a9f9a3278.jpg';
 
 // Stipple a new texture from luminance. Only the generated pixels are drawn.
 function makeGrainPortrait(luminances,sourceWidth,sourceHeight) {
