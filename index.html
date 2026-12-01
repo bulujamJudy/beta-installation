@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2f0">
+  <title>BETA · Installation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="subscription.css">
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <main id="stage" data-state="idle">
+    <div class="readout" aria-hidden="true"><span id="step">00 / WAITING</span><span class="alive"><i></i> PRESENT</span></div>
+    <section class="guide" aria-live="polite" aria-atomic="true">
+      <p id="prompt">Click to Begin</p>
+      <div id="meter" aria-hidden="true" hidden><span></span></div>
+      <div id="signatureWrap" hidden>
+        <canvas id="signature" aria-label="Draw a fictional signature"></canvas>
+        <span class="signature-hint">DRAW YOUR MARK · IT WILL NOT BE STORED</span>
+      </div>
+    <div id="controls"></div>
+    </section>
+    <canvas id="disclaimer-wave" hidden aria-hidden="true"></canvas>
+    <p id="transcript" class="transcript" aria-live="polite"></p>
+    <span class="edge-note" aria-hidden="true">INTERACTIVE ARTWORK · SIMULATED MEDICAL SERVICE</span>
+  </main>
+  <script src="vendor/p5.min.js"></script>
+  <script src="portrait.js"></script>
+  <script src="character.js"></script>
+  <script src="sketch.js"></script>
+  <script src="beta-config.js"></script>
+  <script src="audio-visuals.js"></script>
+  <script src="subscription.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
